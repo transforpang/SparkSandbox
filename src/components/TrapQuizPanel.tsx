@@ -23,14 +23,14 @@ export const TrapQuizPanel: React.FC<TrapQuizPanelProps> = ({
         <div>
           <h3 className="font-extrabold text-base text-slate-900 flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-indigo-600" />
-            防坑侦探挑战（出题老师常挖的陷阱）
+            Tricky questions
           </h3>
           <p className="text-xs text-slate-500 mt-0.5">
-            每道题都藏着极具迷惑性的陷阱选项！大胆选，选错了会有专门针对你答案的秘密解析
+            Each question has a tricky answer hiding in it. If you pick it, you get a hint and can try again.
           </p>
         </div>
         <span className="text-xs font-bold text-slate-400 shrink-0">
-          已破解 {solvedCount}/{traps.length}
+          {solvedCount}/{traps.length} solved
         </span>
       </div>
 
@@ -48,7 +48,7 @@ export const TrapQuizPanel: React.FC<TrapQuizPanelProps> = ({
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="px-2.5 py-0.5 rounded-lg bg-indigo-100 text-indigo-800 text-xs font-extrabold">
-                  陷阱关卡 {idx + 1} · {trap.title}
+                  Question {idx + 1} · {trap.title}
                 </span>
 
                 {trap.demoParams && (
@@ -58,7 +58,7 @@ export const TrapQuizPanel: React.FC<TrapQuizPanelProps> = ({
                     className="min-h-[34px] px-2.5 rounded-lg bg-white hover:bg-sky-50 border border-slate-200 text-[11px] font-semibold text-sky-700 flex items-center gap-1 transition cursor-pointer"
                   >
                     <Eye className="w-3.5 h-3.5" />
-                    在画布摆出此题
+                    Show in picture
                   </button>
                 )}
               </div>
@@ -115,19 +115,19 @@ export const TrapQuizPanel: React.FC<TrapQuizPanelProps> = ({
                       record?.fellIntoTrapOnFirstTry ? (
                         <>
                           <Sparkles className="w-4 h-4 text-emerald-600 shrink-0" />
-                          <span>🎉 订正成功！你已经看穿并爬出了刚才的陷阱！（已加入温习报告重点提醒）</span>
+                          <span>🎉 You fixed it! We will put this one on your review sheet.</span>
                         </>
                       ) : (
                         <>
                           <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-                          <span>🛡️ 防坑小侦探！一次直接识破出题老师的陷阱！</span>
+                          <span>🛡️ Right on the first try!</span>
                         </>
                       )
                     ) : (
                       <>
                         <ShieldAlert className="w-4 h-4 text-rose-600 shrink-0" />
                         <span>
-                          🪤 哎呀，踩中【{chosenOpt.trapTag ?? '经典迷惑陷阱'}】啦！看看为什么：
+                          🪤 Not yet. This is {chosenOpt.trapTag ?? 'a tricky one'}. Here is a hint:
                         </span>
                       </>
                     )}
@@ -137,11 +137,11 @@ export const TrapQuizPanel: React.FC<TrapQuizPanelProps> = ({
 
                   {chosenOpt.isCorrect ? (
                     <div className="pt-1.5 border-t border-emerald-200/80 text-xs font-bold text-amber-900">
-                      🔑 防坑口诀：{trap.shieldTip}
+                      🔑 Remember: {trap.shieldTip}
                     </div>
                   ) : (
                     <div className="text-xs font-bold text-rose-700">
-                      👉 看懂错在哪儿了吗？试着在上面重新点选正确的答案完成订正吧！
+                      👉 Think about the hint, then pick again.
                     </div>
                   )}
                 </div>

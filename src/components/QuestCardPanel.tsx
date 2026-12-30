@@ -65,7 +65,7 @@ export const QuestCardPanel: React.FC<QuestCardPanelProps> = ({
               ) : (
                 <Target className="w-3.5 h-3.5 shrink-0" />
               )}
-              第 {q.level} 关
+              Challenge {q.level}
             </button>
           );
         })}
@@ -80,7 +80,7 @@ export const QuestCardPanel: React.FC<QuestCardPanelProps> = ({
           }`}
         >
           <Compass className="w-3.5 h-3.5 shrink-0" />
-          自由探索
+          Free play
         </button>
       </div>
 
@@ -90,7 +90,7 @@ export const QuestCardPanel: React.FC<QuestCardPanelProps> = ({
           <div className="flex items-start justify-between gap-2">
             <h3 className="font-extrabold text-base text-slate-900">{activeQuest.title}</h3>
             <span className="text-xs font-semibold text-slate-400 shrink-0">
-              已通关 {solvedIds.length}/{quests.length}
+              {solvedIds.length}/{quests.length} done
             </span>
           </div>
 
@@ -100,7 +100,7 @@ export const QuestCardPanel: React.FC<QuestCardPanelProps> = ({
           <div className="p-3 rounded-2xl bg-amber-50/80 border border-amber-200/80 flex items-start gap-2.5">
             <Target className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
             <div className="text-xs sm:text-sm font-semibold text-amber-950">
-              闯关目标：{activeQuest.goalHint}
+              Goal: {activeQuest.goalHint}
             </div>
           </div>
 
@@ -115,7 +115,7 @@ export const QuestCardPanel: React.FC<QuestCardPanelProps> = ({
               <div className="p-3.5 rounded-2xl bg-emerald-600 text-white shadow-sm">
                 <div className="flex items-center gap-2 font-extrabold text-sm">
                   <Trophy className="w-4 h-4 text-amber-300 shrink-0" />
-                  <span>挑战成功！{activeQuest.encouragement}</span>
+                  <span>You did it! {activeQuest.encouragement}</span>
                 </div>
               </div>
 
@@ -123,7 +123,7 @@ export const QuestCardPanel: React.FC<QuestCardPanelProps> = ({
               <div className="p-3.5 rounded-2xl bg-white border border-emerald-200 space-y-1.5">
                 <div className="flex items-center gap-1.5 text-xs font-extrabold text-emerald-800">
                   <Lightbulb className="w-4 h-4 text-amber-500" />
-                  顿悟时刻（不用死记硬背的秘密）：
+                  Why it works:
                 </div>
                 <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
                   {activeQuest.plainExplanation}
@@ -136,12 +136,12 @@ export const QuestCardPanel: React.FC<QuestCardPanelProps> = ({
                   onClick={() => onSelectQuest(nextQuest.id)}
                   className="w-full min-h-[46px] rounded-2xl bg-sky-600 hover:bg-sky-700 active:scale-99 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition cursor-pointer"
                 >
-                  进入下一关：{nextQuest.title}
+                  Next: {nextQuest.title}
                   <ArrowRight className="w-4 h-4" />
                 </button>
               ) : (
                 <div className="p-3 rounded-2xl bg-amber-100/80 border border-amber-300 text-amber-950 text-xs font-bold text-center">
-                  🏆 太厉害啦！全部 {quests.length} 个挑战满星通关！点右上角「自由探索」尽情做实验吧！
+                  🏆 You finished {quests.length === 1 ? 'the challenge' : 'every challenge'}! Tap Free play to try your own numbers.
                 </div>
               )}
             </div>
@@ -151,16 +151,16 @@ export const QuestCardPanel: React.FC<QuestCardPanelProps> = ({
         <div className="mt-3.5 space-y-2.5">
           <div className="flex items-center justify-between">
             <h3 className="font-extrabold text-base text-indigo-950">
-              🧭 自由探索沙盒模式
+              🧭 Free play
             </h3>
             {allSolved && (
               <span className="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">
-                🏆 全通关大师
+                🏆 All done
               </span>
             )}
           </div>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            在这里没有任何任务限制！你可以直接在画布上用手指或鼠标<strong>拖拽抛物线的最高点</strong>，也可以试试下方的一键趣味场景（比如看看把 <code className="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-indigo-700">a = 0</code> 会发生什么神奇变化），再发射能量球看看它的飞行轨迹！
+            There is no goal here. Move the sliders and see what happens. Before each move, guess what the picture will do!
           </p>
         </div>
       )}

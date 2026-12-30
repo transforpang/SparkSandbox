@@ -5,20 +5,20 @@ export type GradeId = 'G1' | 'G2' | 'G3' | 'G4' | 'G5' | 'G6' | 'G7' | 'G8' | 'G
 export interface GradeMeta {
   id: GradeId;
   label: string;
-  stage: '小学' | '初中';
+  stage: 'Elementary' | 'Middle school';
   badgeColor: string;
 }
 
 export const GRADE_METAS: GradeMeta[] = [
-  { id: 'G1', label: '一年级', stage: '小学', badgeColor: '#0284c7' },
-  { id: 'G2', label: '二年级', stage: '小学', badgeColor: '#0d9488' },
-  { id: 'G3', label: '三年级', stage: '小学', badgeColor: '#059669' },
-  { id: 'G4', label: '四年级', stage: '小学', badgeColor: '#d97706' },
-  { id: 'G5', label: '五年级', stage: '小学', badgeColor: '#ea580c' },
-  { id: 'G6', label: '六年级', stage: '小学', badgeColor: '#e11d48' },
-  { id: 'G7', label: '七年级', stage: '初中', badgeColor: '#7c3aed' },
-  { id: 'G8', label: '八年级', stage: '初中', badgeColor: '#4f46e5' },
-  { id: 'G9', label: '九年级', stage: '初中', badgeColor: '#2563eb' },
+  { id: 'G1', label: 'Grade 1', stage: 'Elementary', badgeColor: '#0284c7' },
+  { id: 'G2', label: 'Grade 2', stage: 'Elementary', badgeColor: '#0d9488' },
+  { id: 'G3', label: 'Grade 3', stage: 'Elementary', badgeColor: '#059669' },
+  { id: 'G4', label: 'Grade 4', stage: 'Elementary', badgeColor: '#d97706' },
+  { id: 'G5', label: 'Grade 5', stage: 'Elementary', badgeColor: '#ea580c' },
+  { id: 'G6', label: 'Grade 6', stage: 'Elementary', badgeColor: '#e11d48' },
+  { id: 'G7', label: 'Grade 7', stage: 'Middle school', badgeColor: '#7c3aed' },
+  { id: 'G8', label: 'Grade 8', stage: 'Middle school', badgeColor: '#4f46e5' },
+  { id: 'G9', label: 'Grade 9', stage: 'Middle school', badgeColor: '#2563eb' },
 ];
 
 /**
@@ -74,7 +74,7 @@ export interface QuestChallenge {
  */
 export interface PitfallItem {
   id: string;
-  tag: '易错点' | '易混淆' | '高频陷阱';
+  tag: 'Common mistake' | 'Easy to mix up' | 'Tricky spot' | '易错点' | '易混淆' | '高频陷阱';
   title: string;
   /** 孩子们常犯的错误直觉或混淆写法 */
   wrongHabit: string;

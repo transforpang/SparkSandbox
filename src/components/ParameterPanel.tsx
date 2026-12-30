@@ -29,19 +29,19 @@ export const ParameterPanel: React.FC<ParameterPanelProps> = ({
     <section className="bg-white rounded-3xl border border-slate-200/90 shadow-xs p-4 sm:p-5 space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="font-extrabold text-base text-slate-900">动手调参数控制台</h2>
+          <h2 className="font-extrabold text-base text-slate-900">Controls</h2>
           <p className="text-xs text-slate-500 mt-0.5">
-            拖动滑块或点两侧微调按钮，观察左边图像怎么跟着变
+            Move a slider or tap + and −. Watch the picture change.
           </p>
         </div>
         <button
           type="button"
           onClick={onReset}
           className="min-h-[40px] px-3 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-97 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer shrink-0"
-          title="恢复当前模式初始参数"
+          title="Start this one over"
         >
           <RotateCcw className="w-3.5 h-3.5" />
-          重置
+          Reset
         </button>
       </div>
 
@@ -51,7 +51,7 @@ export const ParameterPanel: React.FC<ParameterPanelProps> = ({
           const current = values[ctrl.key] ?? ctrl.defaultValue;
           const decimals = ctrl.step < 1 ? 1 : 0;
           const formattedVal =
-            (current > 0 ? '+' : '') + current.toFixed(decimals) + (ctrl.unit ?? '');
+            (current > 0 && ctrl.min < 0 ? '+' : '') + current.toFixed(decimals) + (ctrl.unit ?? '');
 
           return (
             <div
@@ -92,7 +92,7 @@ export const ParameterPanel: React.FC<ParameterPanelProps> = ({
                   }
                   disabled={current <= ctrl.min}
                   className="w-11 h-11 rounded-xl bg-white hover:bg-slate-100 active:scale-95 disabled:opacity-35 border border-slate-200 flex items-center justify-center text-slate-700 transition cursor-pointer shrink-0 shadow-2xs"
-                  aria-label={`减小 ${ctrl.label}`}
+                  aria-label={`Less: ${ctrl.label}`}
                 >
                   <Minus className="w-4 h-4" />
                 </button>
@@ -111,8 +111,7 @@ export const ParameterPanel: React.FC<ParameterPanelProps> = ({
                   />
                   <div className="flex justify-between text-[10px] font-mono text-slate-400 mt-1 px-0.5">
                     <span>{ctrl.min}</span>
-                    <span>0</span>
-                    <span>+{ctrl.max}</span>
+                    <span>{ctrl.min < 0 ? `+${ctrl.max}` : ctrl.max}</span>
                   </div>
                 </div>
 
@@ -126,7 +125,7 @@ export const ParameterPanel: React.FC<ParameterPanelProps> = ({
                   }
                   disabled={current >= ctrl.max}
                   className="w-11 h-11 rounded-xl bg-white hover:bg-slate-100 active:scale-95 disabled:opacity-35 border border-slate-200 flex items-center justify-center text-slate-700 transition cursor-pointer shrink-0 shadow-2xs"
-                  aria-label={`增大 ${ctrl.label}`}
+                  aria-label={`More: ${ctrl.label}`}
                 >
                   <Plus className="w-4 h-4" />
                 </button>
@@ -141,7 +140,7 @@ export const ParameterPanel: React.FC<ParameterPanelProps> = ({
         <div className="pt-2 border-t border-slate-100">
           <div className="flex items-center gap-1.5 text-xs font-bold text-slate-600 mb-2.5">
             <WandSparkles className="w-3.5 h-3.5 text-amber-500" />
-            一键趣味实验场景
+            Quick examples
           </div>
           <div className="grid grid-cols-2 gap-2">
             {presets.map((preset) => (

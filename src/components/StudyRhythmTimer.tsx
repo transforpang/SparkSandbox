@@ -56,7 +56,7 @@ export const StudyRhythmTimer: React.FC<StudyRhythmTimerProps> = ({
             ? 'bg-amber-50 border-amber-300 text-amber-900'
             : 'bg-white/90 hover:bg-white border-slate-200/90 text-slate-700'
         }`}
-        title="点击管理学习与护眼休息节奏"
+        title="Study and break timer"
       >
         <span
           className={`w-2.5 h-2.5 rounded-full ${
@@ -68,7 +68,7 @@ export const StudyRhythmTimer: React.FC<StudyRhythmTimerProps> = ({
           }`}
         />
         <Clock className="w-4 h-4 text-slate-500 shrink-0" />
-        <span className="hidden sm:inline text-slate-500 text-xs">专注节奏</span>
+        <span className="hidden sm:inline text-slate-500 text-xs">Break in</span>
         <span className="font-mono font-semibold text-sm tracking-tight">{formattedTime}</span>
       </button>
 
@@ -79,10 +79,10 @@ export const StudyRhythmTimer: React.FC<StudyRhythmTimerProps> = ({
             <div>
               <h3 className="font-bold text-sm text-slate-800 flex items-center gap-1.5">
                 <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                身心节奏守护（防沉迷番茄钟）
+                Study and break timer
               </h3>
               <p className="text-xs text-slate-500 mt-0.5">
-                好脑力需要张弛有度，学 {config.studyMinutes} 分钟休息 {config.restMinutes} 分钟
+                Learn for {config.studyMinutes} minutes, then rest for {config.restMinutes}
               </p>
             </div>
           </div>
@@ -95,7 +95,7 @@ export const StudyRhythmTimer: React.FC<StudyRhythmTimerProps> = ({
               className="min-h-[44px] rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-97 text-slate-700 text-xs font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer"
             >
               {isPaused ? <Play className="w-4 h-4 text-emerald-600" /> : <Pause className="w-4 h-4" />}
-              {isPaused ? '继续计时' : '暂停计时'}
+              {isPaused ? 'Resume' : 'Pause'}
             </button>
             <button
               type="button"
@@ -103,7 +103,7 @@ export const StudyRhythmTimer: React.FC<StudyRhythmTimerProps> = ({
               className="min-h-[44px] rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-97 text-slate-700 text-xs font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer"
             >
               <RotateCcw className="w-4 h-4" />
-              重新计时
+              Restart
             </button>
             <button
               type="button"
@@ -114,7 +114,7 @@ export const StudyRhythmTimer: React.FC<StudyRhythmTimerProps> = ({
               className="min-h-[44px] rounded-xl bg-emerald-50 hover:bg-emerald-100 active:scale-97 text-emerald-800 border border-emerald-200 text-xs font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer"
             >
               <Coffee className="w-4 h-4 text-emerald-600" />
-              立即休息
+              Break now
             </button>
           </div>
 
@@ -122,13 +122,13 @@ export const StudyRhythmTimer: React.FC<StudyRhythmTimerProps> = ({
           <div className="pt-3 border-t border-slate-100 space-y-3">
             <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
               <SlidersHorizontal className="w-3.5 h-3.5" />
-              家长自定义时长设置
+              For parents
             </div>
 
             <div>
               <div className="flex justify-between text-xs text-slate-600 mb-1.5">
-                <span>单次探索时长</span>
-                <span className="font-semibold text-slate-800">{config.studyMinutes} 分钟</span>
+                <span>Study time</span>
+                <span className="font-semibold text-slate-800">{config.studyMinutes} min</span>
               </div>
               <div className="grid grid-cols-4 gap-1.5">
                 {[15, 20, 25, 30].map((m) => (
@@ -142,7 +142,7 @@ export const StudyRhythmTimer: React.FC<StudyRhythmTimerProps> = ({
                         : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                     }`}
                   >
-                    {m}分
+                    {m} min
                   </button>
                 ))}
               </div>
@@ -150,8 +150,8 @@ export const StudyRhythmTimer: React.FC<StudyRhythmTimerProps> = ({
 
             <div>
               <div className="flex justify-between text-xs text-slate-600 mb-1.5">
-                <span>护眼休息时长</span>
-                <span className="font-semibold text-slate-800">{config.restMinutes} 分钟</span>
+                <span>Break time</span>
+                <span className="font-semibold text-slate-800">{config.restMinutes} min</span>
               </div>
               <div className="grid grid-cols-3 gap-1.5">
                 {[3, 5, 10].map((m) => (
@@ -165,14 +165,14 @@ export const StudyRhythmTimer: React.FC<StudyRhythmTimerProps> = ({
                         : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                     }`}
                   >
-                    {m}分钟
+                    {m} min
                   </button>
                 ))}
               </div>
             </div>
 
             <label className="flex items-center justify-between pt-1 cursor-pointer select-none">
-              <span className="text-xs text-slate-600">强制护眼锁屏（隐藏直接跳过按钮）</span>
+              <span className="text-xs text-slate-600">Lock the screen during breaks (no skip button)</span>
               <input
                 type="checkbox"
                 checked={config.strictRest}

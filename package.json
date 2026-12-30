@@ -2,7 +2,7 @@
   "name": "spark-sandbox",
   "private": false,
   "version": "3.0.0",
-  "description": "悟理沙盒 (SparkSandbox) —— 面向中国中小学生的引导式、游戏化交互可视化学习开源沙盒",
+  "description": "SparkSandbox in English: hands-on, interactive math lessons for kids",
   "license": "MIT",
   "type": "module",
   "scripts": {
