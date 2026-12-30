@@ -200,7 +200,7 @@ export const App: React.FC = () => {
     if (!pitfall.demoParams) return;
     setActiveQuestId(null);
     setParams({ ...pitfall.demoParams });
-    setPresetNote(pitfall.demoNote ?? `📖 正在演示易错实例：${pitfall.title}`);
+    setPresetNote(pitfall.demoNote ?? `📖 Example: ${pitfall.title}`);
     soundEngine.playLaunchPop();
   };
 
@@ -251,7 +251,7 @@ export const App: React.FC = () => {
   const handleDemoTrapOnCanvas = (demoParams: Record<string, number>, title: string) => {
     setActiveQuestId(null);
     setParams({ ...demoParams });
-    setPresetNote(`🔎 已在画布摆出【${title}】情境，观察图像找找线索吧！`);
+    setPresetNote(`🔎 The picture now shows “${title}”. Look for clues!`);
     soundEngine.playLaunchPop();
   };
 
@@ -317,26 +317,26 @@ export const App: React.FC = () => {
   }[] = [
     {
       id: 'explore',
-      label: '1.动手闯关',
+      label: '1. Try it',
       badge: `${solvedIds.length}/${activeModule.quests.length}`,
       icon: Gamepad2,
     },
     {
       id: 'pitfalls',
-      label: '2.易错避坑',
-      badge: `${activeModule.pitfalls.length}例`,
+      label: '2. Watch out',
+      badge: `${activeModule.pitfalls.length} tips`,
       icon: AlertTriangle,
     },
     {
       id: 'traps',
-      label: '3.陷阱挑战',
+      label: '3. Quiz',
       badge: `${solvedTrapsCount}/${activeModule.traps.length}`,
       icon: ShieldCheck,
     },
     {
       id: 'report',
-      label: '4.成果报告',
-      badge: '导出',
+      label: '4. Results',
+      badge: 'Save',
       icon: Award,
     },
   ];
@@ -509,7 +509,7 @@ export const App: React.FC = () => {
       </div>
 
       <footer className="py-3 px-4 text-center text-xs text-slate-400 border-t border-slate-200/60">
-        悟理沙盒 SparkSandbox V3.0 · 小学1年级至初中9年级全34单元覆盖 + 四步防坑温习闭环（MIT License）
+        SparkSandbox in English · based on SparkSandbox by fyzm-zhang (MIT License)
       </footer>
 
       {rhythmPhase === 'resting' && (

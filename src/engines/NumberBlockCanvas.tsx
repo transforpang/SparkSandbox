@@ -45,8 +45,8 @@ export const NumberBlockCanvas: React.FC<NumberBlockCanvasProps> = ({
         const a = Math.round(params.numA ?? 28);
         const b = Math.round(params.numB ?? 15);
         const sum = a + b;
-        const op = b >= 0 ? `+ ${b}` : `- ${Math.abs(b)}`;
-        return `${a} ${op} = ${sum} （十位 ${Math.floor(Math.max(0, sum) / 10)} 根十连条，个位 ${Math.max(0, sum) % 10} 颗单块）`;
+        const op = b >= 0 ? `+ ${b}` : `− ${Math.abs(b)}`;
+        return `${a} ${op} = ${sum} (${Math.floor(Math.max(0, sum) / 10)} tens, ${Math.max(0, sum) % 10} ones)`;
       }
       case 'array-remainder': {
         const total = Math.round(params.total ?? 14);
@@ -84,7 +84,7 @@ export const NumberBlockCanvas: React.FC<NumberBlockCanvasProps> = ({
         const a = Math.round(params.a ?? 3);
         const b = Math.round(params.b ?? 4);
         const c = Math.round(params.c ?? 2);
-        return `${a} × (${b} + ${c}) = ${a}×${b} + ${a}×${c} = ${a * b} + ${a * c} = ${a * (b + c)}`;
+        return `${a} × (${b} + ${c}) = ${a} × ${b} + ${a} × ${c} = ${a * b} + ${a * c} = ${a * (b + c)}`;
       }
       case 'lcm-fraction-grid': {
         const d1 = Math.max(2, Math.round(params.d1 ?? 2));
@@ -101,7 +101,7 @@ export const NumberBlockCanvas: React.FC<NumberBlockCanvasProps> = ({
       case 'make-ten':
         return '💡 凑十法真谛：看到 8 想 2，看到 7 想 3，先把左边的 10 格盒塞满封箱，一眼就能报出得数！';
       case 'place-value':
-        return '💡 竖式为什么个位对个位、十位对十位？因为单块只能和单块合，满 10 颗单块才能换 1 根十连条！';
+        return '💡 Ones go with ones. Tens go with tens. You can trade 10 ones for 1 ten.';
       case 'array-remainder':
         return '💡 观察右侧余数盘：只要余下的草莓够装一盘，就会自动再装一盘，所以余数永远比除数小！';
       case 'fraction-pizza':
@@ -109,9 +109,9 @@ export const NumberBlockCanvas: React.FC<NumberBlockCanvasProps> = ({
       case 'decimal-zoom':
         return '💡 小数点不是装饰品，它往右跳 1 位，色块面积就猛涨到原来的 10 倍！';
       case 'distributive-area':
-        return '💡 拉动“合拼菜地”滑块：不管两块菜地合在一起算总长，还是分开算再相加，总方格数一格不少！';
+        return '💡 Slide Push together. Apart or together, the number of squares stays the same.';
       case 'lcm-fraction-grid':
-        return '💡 异分母分数块大小不同不能直接相加；把横切与竖切透明胶片叠在一起，就自动切出了大小一致的公共细格（通分）！';
+        return '💡 Different-size pieces are hard to add. Slide one window over the other to cut both into same-size pieces.';
     }
   };
 
@@ -243,7 +243,7 @@ export const NumberBlockCanvas: React.FC<NumberBlockCanvasProps> = ({
             {/* 左：十位栏 */}
             <rect x={40} y={60} width={220} height={340} rx={18} fill="#EFF6FF" stroke="#93C5FD" strokeWidth={2} />
             <text x={150} y={92} textAnchor="middle" fill="#1D4ED8" fontSize={16} fontWeight="bold">
-              十位区（{tens} 个十 = {tens * 10}）
+              Tens: {tens} (= {tens * 10})
             </text>
             {Array.from({ length: Math.min(9, tens) }, (_, i) => {
               const x = 62 + (i % 5) * 40;
@@ -261,7 +261,7 @@ export const NumberBlockCanvas: React.FC<NumberBlockCanvasProps> = ({
             {/* 中：个位栏 */}
             <rect x={280} y={60} width={190} height={340} rx={18} fill="#FFFBEB" stroke="#FCD34D" strokeWidth={2} />
             <text x={375} y={92} textAnchor="middle" fill="#B45309" fontSize={16} fontWeight="bold">
-              个位区（{ones} 个一）
+              Ones: {ones}
             </text>
             {Array.from({ length: ones }, (_, i) => {
               const col = i % 3;
@@ -284,23 +284,33 @@ export const NumberBlockCanvas: React.FC<NumberBlockCanvasProps> = ({
             {/* 右：标准课本竖式实时同步面板 */}
             <rect x={490} y={60} width={195} height={340} rx={18} fill="#F8FAFC" stroke="#CBD5E1" strokeWidth={2} />
             <text x={587} y={95} textAnchor="middle" fill="#334155" fontSize={15} fontWeight="bold">
-              课本标准竖式
+              On paper
             </text>
+            {/* US paper method: cross out both digits and write the regrouped tens and ones above */}
             {hasBorrow && (
-              <circle cx={578} cy={132} r={5} fill="#E11D48" />
+              <g fill="#E11D48" fontSize={15} fontWeight="bold" textAnchor="middle">
+                <text x={598} y={136}>{Math.floor(a / 10) - 1}</text>
+                <text x={622} y={136}>{aOnes + 10}</text>
+              </g>
             )}
             <text x={630} y={168} textAnchor="end" fill="#0F172A" fontSize={32} fontFamily="monospace" fontWeight="bold">
               {a}
             </text>
             <text x={535} y={216} fill="#0284C7" fontSize={28} fontFamily="monospace" fontWeight="bold">
-              {b >= 0 ? '+' : '-'}
+              {b >= 0 ? '+' : '−'}
             </text>
             <text x={630} y={216} textAnchor="end" fill="#0F172A" fontSize={32} fontFamily="monospace" fontWeight="bold">
               {Math.abs(b)}
             </text>
+            {hasBorrow && (
+              <g stroke="#E11D48" strokeWidth={2.5} strokeLinecap="round">
+                <line x1={593} y1={170} x2={609} y2={144} />
+                <line x1={613} y1={170} x2={629} y2={144} />
+              </g>
+            )}
             {hasCarry && (
-              <text x={584} y={236} fill="#E11D48" fontSize={16} fontWeight="bold">
-                1 (进位)
+              <text x={601} y={136} textAnchor="middle" fill="#E11D48" fontSize={16} fontWeight="bold">
+                1
               </text>
             )}
             <line x1={525} y1={245} x2={645} y2={245} stroke="#0F172A" strokeWidth={3} />
@@ -309,10 +319,10 @@ export const NumberBlockCanvas: React.FC<NumberBlockCanvasProps> = ({
             </text>
             <text x={587} y={345} textAnchor="middle" fill="#E11D48" fontSize={12.5} fontWeight="bold">
               {hasCarry
-                ? '🔥 个位满10，向十位进 1！'
+                ? 'Trade 10 ones for 1 ten'
                 : hasBorrow
-                  ? '🔥 个位不够减，向十位退1当10！'
-                  : '个位与十位直接对齐运算'}
+                  ? 'Open 1 ten: 10 more ones'
+                  : 'No trade needed'}
             </text>
           </g>
         );
@@ -500,13 +510,13 @@ export const NumberBlockCanvas: React.FC<NumberBlockCanvasProps> = ({
                 <line key={`hb-${i}`} x1={0} y1={(i + 1) * cell} x2={b * cell} y2={(i + 1) * cell} stroke="#38BDF8" />
               ))}
               <text x={(b * cell) / 2} y={-12} textAnchor="middle" fill="#0369A1" fontSize={16} fontWeight="bold">
-                长 b = {b}
+                length {b}
               </text>
               <text x={-14} y={(a * cell) / 2 + 5} textAnchor="end" fill="#0F172A" fontSize={16} fontWeight="bold">
-                宽 a = {a}
+                width {a}
               </text>
               <text x={(b * cell) / 2} y={(a * cell) / 2 + 6} textAnchor="middle" fill="#0C4A6E" fontSize={18} fontWeight="bold">
-                {a}×{b}={a * b}
+                {b < 3 ? a * b : `${a} × ${b} = ${a * b}`}
               </text>
             </g>
 
@@ -520,17 +530,17 @@ export const NumberBlockCanvas: React.FC<NumberBlockCanvasProps> = ({
                 <line key={`hc-${i}`} x1={0} y1={(i + 1) * cell} x2={c * cell} y2={(i + 1) * cell} stroke="#F59E0B" />
               ))}
               <text x={(c * cell) / 2} y={-12} textAnchor="middle" fill="#B45309" fontSize={16} fontWeight="bold">
-                长 c = {c}
+                length {c}
               </text>
               <text x={(c * cell) / 2} y={(a * cell) / 2 + 6} textAnchor="middle" fill="#78350F" fontSize={18} fontWeight="bold">
-                {a}×{c}={a * c}
+                {c < 3 ? a * c : `${a} × ${c} = ${a * c}`}
               </text>
             </g>
 
             <text x={360} y={385} textAnchor="middle" fill="#0F172A" fontSize={18} fontWeight="bold">
               {join > 0.85
-                ? `合拼成一个大长方形：宽 ${a} × 总长 (${b}+${c}) = ${a * (b + c)} 格`
-                : `分开算两块菜地之和：${a}×${b} + ${a}×${c} = ${a * b} + ${a * c} = ${a * (b + c)} 格`}
+                ? `Together: ${a} × (${b} + ${c}) = ${a} × ${b + c} = ${a * (b + c)} squares`
+                : `Apart: ${a} × ${b} + ${a} × ${c} = ${a * b} + ${a * c} = ${a * (b + c)} squares`}
             </text>
           </g>
         );
@@ -563,7 +573,7 @@ export const NumberBlockCanvas: React.FC<NumberBlockCanvasProps> = ({
                 />
               ))}
               <text x={size / 2} y={-14} textAnchor="middle" fill="#0284C7" fontSize={15} fontWeight="bold">
-                竖切 1/{d1} {overlap > 0.9 ? `= ${d2}/${d1 * d2}` : ''}
+                1/{d1} {overlap > 0.9 ? `= ${d2}/${d1 * d2}` : ''}
               </text>
             </g>
 
@@ -583,15 +593,21 @@ export const NumberBlockCanvas: React.FC<NumberBlockCanvasProps> = ({
                 />
               ))}
               <text x={size / 2} y={size + 26} textAnchor="middle" fill="#B45309" fontSize={15} fontWeight="bold">
-                横切 1/{d2} {overlap > 0.9 ? `= ${d1}/${d1 * d2}` : ''}
+                1/{d2} {overlap > 0.9 ? `= ${d1}/${d1 * d2}` : ''}
               </text>
             </g>
 
             <text x={360} y={395} textAnchor="middle" fill="#0F172A" fontSize={16} fontWeight="bold">
               {overlap > 0.9
-                ? `✨ 完全叠合！正方形被自动切成了 ${d1}×${d2} = ${d1 * d2} 个一样大的公共小格（公分母 ${d1 * d2}）！`
-                : '👉 向右拉动「叠合通分滑块」，把两张透明胶片叠到一起看看！'}
+                ? `${d1} × ${d2} = ${d1 * d2} same-size pieces, so the common denominator is ${d1 * d2}.`
+                : '👉 Move Slide together to put one window on top of the other.'}
             </text>
+            {/* The two shaded strips always share one piece, so counting shaded pieces once gives a wrong sum */}
+            {overlap > 0.9 && (
+              <text x={360} y={422} textAnchor="middle" fill="#475569" fontSize={14}>
+                {`The piece with both colors counts twice: ${d2} + ${d1} = ${d1 + d2} pieces.`}
+              </text>
+            )}
           </g>
         );
       }
@@ -604,7 +620,7 @@ export const NumberBlockCanvas: React.FC<NumberBlockCanvasProps> = ({
         <span>{renderHeaderEquation()}</span>
         {isQuestSolved && (
           <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-sans">
-            ✨ 已达成目标
+            ✨ Goal met
           </span>
         )}
       </div>

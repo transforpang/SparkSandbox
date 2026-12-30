@@ -11,20 +11,20 @@ const REST_ACTIVITIES = [
   {
     id: 'look-far',
     icon: Eye,
-    title: '眺望 6 米外的远方',
-    desc: '看向窗外的绿树或天空 20 秒，让眼睛的睫状肌彻底松一口气。',
+    title: 'Look far away',
+    desc: 'Look out a window at something far away for 20 seconds. It helps your eyes relax.',
   },
   {
     id: 'drink-water',
     icon: GlassWater,
-    title: '喝几口温开水',
-    desc: '离开座位去倒杯水，刚刚高速运转的大脑最需要补充水分啦。',
+    title: 'Drink some water',
+    desc: 'Get up and pour yourself a glass of water.',
   },
   {
     id: 'stretch-body',
     icon: Sparkles,
-    title: '站起来伸个大懒腰',
-    desc: '双手举过头顶，轻轻转转肩膀和脖子，把身体舒展开来。',
+    title: 'Stand up and stretch',
+    desc: 'Reach both hands up high. Then roll your shoulders.',
   },
 ];
 
@@ -62,7 +62,7 @@ export const RestOverlay: React.FC<RestOverlayProps> = ({
         <div className="relative mx-auto w-28 h-28 sm:w-32 sm:h-32 flex items-center justify-center mb-5">
           <div className="absolute inset-0 rounded-full bg-emerald-200/60 animate-breathe" />
           <div className="relative w-22 h-22 sm:w-24 sm:h-24 rounded-full bg-emerald-600 text-white flex flex-col items-center justify-center shadow-md">
-            <span className="text-[11px] opacity-85">护眼休息</span>
+            <span className="text-[11px] opacity-85">Eye break</span>
             <span className="font-mono font-bold text-xl sm:text-2xl tracking-tight">
               {formatted}
             </span>
@@ -70,10 +70,10 @@ export const RestOverlay: React.FC<RestOverlayProps> = ({
         </div>
 
         <h2 className="text-2xl sm:text-3xl font-extrabold text-emerald-950">
-          刚才探索得超专注！现在让眼睛放个假 🌿
+          Nice work! Time to rest your eyes 🌿
         </h2>
         <p className="text-sm sm:text-base text-emerald-800/80 mt-2 max-w-lg mx-auto">
-          真正聪明的探索者从不死磕时间。趁这几分钟完成下面 3 件小事，回来时灵感会更棒：
+          Try these 3 things during your break. Tap each one when you finish.
         </p>
 
         {/* 三张可点击打卡的微行动卡片（大尺寸触控友好） */}
@@ -119,27 +119,27 @@ export const RestOverlay: React.FC<RestOverlayProps> = ({
               onClick={onFinishRest}
               className="w-full sm:w-auto mx-auto min-h-[48px] px-8 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base flex items-center justify-center gap-2 shadow-lg transition cursor-pointer"
             >
-              休息满血完成，回到沙盒继续探索
+              Break is over. Back to math!
               <ArrowRight className="w-5 h-5" />
             </button>
           ) : !strictRest ? (
             <>
               <span className="text-xs text-emerald-800/70">
-                已完成 {checkedIds.length} / 3 项放松小动作
+                {checkedIds.length} of 3 done
               </span>
               <button
                 type="button"
                 onClick={onFinishRest}
                 className="min-h-[44px] px-5 rounded-xl bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold transition cursor-pointer"
               >
-                我已经眺望喝水完毕，提前回到沙盒
+                I am done. Go back now
               </button>
             </>
           ) : (
             <>
               <span className="text-xs text-emerald-800/75 flex items-center gap-1.5">
                 <Lock className="w-3.5 h-3.5" />
-                强制护眼模式生效中，倒计时结束后自动解锁
+                The break is locked until the timer ends
               </span>
               <button
                 type="button"
@@ -147,8 +147,8 @@ export const RestOverlay: React.FC<RestOverlayProps> = ({
                 className="min-h-[38px] px-3 rounded-lg text-[11px] text-slate-400 hover:text-slate-600 transition cursor-pointer"
               >
                 {parentUnlockTapCount === 0
-                  ? '家长临时解锁（连点3次）'
-                  : `再点 ${3 - parentUnlockTapCount} 次解锁`}
+                  ? 'Parent: tap 3 times to unlock'
+                  : `Tap ${3 - parentUnlockTapCount} more to unlock`}
               </button>
             </>
           )}

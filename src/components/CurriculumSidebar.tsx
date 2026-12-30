@@ -69,17 +69,17 @@ export const CurriculumSidebar: React.FC<CurriculumSidebarProps> = ({
         <div>
           <div className="flex items-center gap-1.5 font-extrabold text-sm text-slate-900">
             <BookOpen className="w-4 h-4 text-sky-600" />
-            <span>1～9 年级数学课本导航</span>
+            <span>Math lessons</span>
           </div>
           <p className="text-[11px] text-slate-500 mt-0.5">
-            1-9 年级全 {modules.length} 单元已铺满｜已探索 {studiedCount}/{modules.length}
+            {studiedCount} of {modules.length} lessons started
           </p>
         </div>
         <button
           type="button"
           onClick={onCloseMobile}
           className="xl:hidden w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 cursor-pointer"
-          aria-label="关闭目录"
+          aria-label="Close the lesson list"
         >
           <X className="w-4 h-4" />
         </button>
@@ -90,6 +90,7 @@ export const CurriculumSidebar: React.FC<CurriculumSidebarProps> = ({
         {GRADE_METAS.map((gMeta) => {
           const gradeModules = modules.filter((m) => m.gradeId === gMeta.id);
           const gradePreviews = roadmapPreviews.filter((r) => r.gradeId === gMeta.id);
+          if (gradeModules.length === 0 && gradePreviews.length === 0) return null;
           const isOpen = expandedGrades[gMeta.id];
 
           return (
@@ -108,7 +109,7 @@ export const CurriculumSidebar: React.FC<CurriculumSidebarProps> = ({
                   </span>
                   <span className="font-bold text-sm text-slate-800">{gMeta.label}</span>
                   <span className="text-[11px] text-slate-400">
-                    ({gradeModules.length} 节可玩{gradePreviews.length > 0 ? ` + ${gradePreviews.length} 预告` : ''})
+                    ({gradeModules.length} {gradeModules.length === 1 ? 'lesson' : 'lessons'}{gradePreviews.length > 0 ? ` + ${gradePreviews.length} coming` : ''})
                   </span>
                 </div>
                 {isOpen ? (
@@ -160,7 +161,7 @@ export const CurriculumSidebar: React.FC<CurriculumSidebarProps> = ({
                         <div className="flex items-center gap-1 shrink-0 mt-1">
                           {hadTrapMistake && (
                             <span
-                              title="曾在此处踩过陷阱，建议多温习"
+                              title="Worth another look"
                               className={`p-0.5 rounded ${active ? 'text-amber-200' : 'text-rose-500'}`}
                             >
                               <ShieldAlert className="w-3.5 h-3.5" />
@@ -186,7 +187,7 @@ export const CurriculumSidebar: React.FC<CurriculumSidebarProps> = ({
                     >
                       <div className="min-w-0">
                         <div className="text-[10px] text-slate-400 truncate">
-                          {pre.chapter} · 路线图共建中
+                          {pre.chapter} · coming later
                         </div>
                         <div className="font-semibold text-xs text-slate-500 leading-snug mt-0.5">
                           {pre.title}
@@ -206,18 +207,18 @@ export const CurriculumSidebar: React.FC<CurriculumSidebarProps> = ({
       {previewToast && (
         <div className="mx-3 mb-2 p-3 rounded-2xl bg-amber-50 border border-amber-200 text-xs space-y-1">
           <div className="flex items-center justify-between font-bold text-amber-950">
-            <span>📌 开源共建规划预告</span>
+            <span>📌 Coming later</span>
             <button
               type="button"
               onClick={() => setPreviewToast(null)}
               className="text-amber-700 hover:text-amber-950 cursor-pointer"
             >
-              关闭
+              Close
             </button>
           </div>
           <div className="font-semibold text-slate-800">{previewToast.title}</div>
-          <div className="text-slate-600">痛点：{previewToast.painPoint}</div>
-          <div className="text-emerald-800">沙盒设计：{previewToast.plannedPlay}</div>
+          <div className="text-slate-600">Why it is hard: {previewToast.painPoint}</div>
+          <div className="text-emerald-800">The plan: {previewToast.plannedPlay}</div>
         </div>
       )}
 
@@ -229,7 +230,7 @@ export const CurriculumSidebar: React.FC<CurriculumSidebarProps> = ({
           className="w-full min-h-[44px] px-3 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-98 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-xs transition cursor-pointer"
         >
           <FileSpreadsheet className="w-4 h-4 text-amber-300" />
-          导出全部已学总温习报告
+          Save a report on all lessons
         </button>
       </div>
     </div>

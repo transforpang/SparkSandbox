@@ -34,10 +34,18 @@ export function saveAllProgress(progress: AllLearningProgress): void {
 
 export function loadLearnerName(): string {
   if (typeof window === 'undefined') return '';
-  return window.localStorage.getItem(LEARNER_NAME_KEY) ?? '';
+  try {
+    return window.localStorage.getItem(LEARNER_NAME_KEY) ?? '';
+  } catch {
+    return '';
+  }
 }
 
 export function saveLearnerName(name: string): void {
   if (typeof window === 'undefined') return;
-  window.localStorage.setItem(LEARNER_NAME_KEY, name);
+  try {
+    window.localStorage.setItem(LEARNER_NAME_KEY, name);
+  } catch {
+    // Storage can be blocked or full. The name is optional, so keep going.
+  }
 }

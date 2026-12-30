@@ -49,10 +49,10 @@ export const LearningReportPanel: React.FC<LearningReportPanelProps> = ({
       <div className="pb-3 border-b border-slate-100">
         <h3 className="font-extrabold text-base text-slate-900 flex items-center gap-2">
           <Award className="w-4 h-4 text-amber-500" />
-          本节学习成果总结与温习讲义导出
+          Your results for this lesson
         </h3>
         <p className="text-xs text-slate-500 mt-0.5">
-          自动记录你刚才的探究成果与踩过的每一个小陷阱，一键导出专属温习单方便周末再巩固
+          See what you finished. You can save a review sheet to print.
         </p>
       </div>
 
@@ -60,14 +60,14 @@ export const LearningReportPanel: React.FC<LearningReportPanelProps> = ({
       <div className="flex items-center gap-2.5 bg-[#FAF9F5] p-3 rounded-2xl border border-slate-200/80">
         <User className="w-4 h-4 text-slate-400 shrink-0" />
         <label className="text-xs font-bold text-slate-600 shrink-0" htmlFor="learner-name-input">
-          孩子姓名 / 昵称：
+          Nickname (optional):
         </label>
         <input
           id="learner-name-input"
           type="text"
           value={learnerName}
           onChange={(e) => onChangeLearnerName(e.target.value)}
-          placeholder="例如：小宇（导出报告时显示）"
+          placeholder="Shown on the review sheet"
           className="flex-1 bg-white px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-800 outline-none focus:border-sky-500"
         />
       </div>
@@ -78,19 +78,19 @@ export const LearningReportPanel: React.FC<LearningReportPanelProps> = ({
           <div className="text-lg font-extrabold text-sky-700">
             {solvedQuests}/{totalQuests}
           </div>
-          <div className="text-[11px] font-semibold text-sky-900/75 mt-0.5">动手闯关</div>
+          <div className="text-[11px] font-semibold text-sky-900/75 mt-0.5">Challenges</div>
         </div>
         <div className="p-3 rounded-2xl bg-amber-50/80 border border-amber-100">
           <div className="text-lg font-extrabold text-amber-700">
             {readPitfalls}/{totalPitfalls}
           </div>
-          <div className="text-[11px] font-semibold text-amber-900/75 mt-0.5">易错辨析</div>
+          <div className="text-[11px] font-semibold text-amber-900/75 mt-0.5">Mistakes read</div>
         </div>
         <div className="p-3 rounded-2xl bg-emerald-50/80 border border-emerald-100">
           <div className="text-lg font-extrabold text-emerald-700">
             {firstPassTraps.length}/{module.traps.length}
           </div>
-          <div className="text-[11px] font-semibold text-emerald-900/75 mt-0.5">首次防坑成功</div>
+          <div className="text-[11px] font-semibold text-emerald-900/75 mt-0.5">Right on first try</div>
         </div>
       </div>
 
@@ -99,7 +99,7 @@ export const LearningReportPanel: React.FC<LearningReportPanelProps> = ({
         <div className="p-3.5 rounded-2xl bg-rose-50/90 border border-rose-200 space-y-2">
           <div className="text-xs font-extrabold text-rose-800 flex items-center gap-1.5">
             <ShieldAlert className="w-4 h-4 shrink-0" />
-            需重点二次温习的陷阱（刚才曾踩过坑）：
+            Look at these again:
           </div>
           <ul className="space-y-1.5 text-xs text-rose-950">
             {trappedTraps.map((t) => {
@@ -107,7 +107,7 @@ export const LearningReportPanel: React.FC<LearningReportPanelProps> = ({
               const firstOpt = t.options.find((o) => o.id === att.firstOptionId);
               return (
                 <li key={t.id} className="leading-relaxed">
-                  • <strong>{t.title}</strong>：首次误选了「{firstOpt?.label}」—— 记住口诀：
+                  • <strong>{t.title}</strong>: your first pick was “{firstOpt?.label}”. Remember:
                   <span className="font-bold underline decoration-rose-300 ml-1">
                     {t.shieldTip}
                   </span>
@@ -122,7 +122,7 @@ export const LearningReportPanel: React.FC<LearningReportPanelProps> = ({
       <div className="p-3.5 rounded-2xl bg-[#F6F5F0] border border-slate-200/80 space-y-2">
         <div className="text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
           <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-          本节核心成果与必记规律总结：
+          Big ideas in this lesson:
         </div>
         <ol className="list-decimal list-inside space-y-1.5 text-xs text-slate-700 leading-relaxed">
           {module.summaryPoints.map((pt, i) => (
@@ -139,7 +139,7 @@ export const LearningReportPanel: React.FC<LearningReportPanelProps> = ({
           className="w-full min-h-[48px] px-4 rounded-2xl bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-700 hover:to-indigo-700 active:scale-99 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition cursor-pointer"
         >
           <Printer className="w-4 h-4" />
-          导出本节详细温习讲义（HTML 可直接打印 / 存 PDF）
+          Save a review sheet to print
         </button>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -149,7 +149,7 @@ export const LearningReportPanel: React.FC<LearningReportPanelProps> = ({
             className="min-h-[44px] px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer"
           >
             <FileText className="w-4 h-4 text-slate-600" />
-            导出 Markdown 错题笔记 (.md)
+            Save as text notes (.md)
           </button>
 
           <button
@@ -158,7 +158,7 @@ export const LearningReportPanel: React.FC<LearningReportPanelProps> = ({
             className="min-h-[44px] px-3.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-950 font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer"
           >
             <Download className="w-4 h-4 text-amber-600" />
-            导出跨年级全部已学总报告
+            Save a report on all lessons
           </button>
         </div>
       </div>

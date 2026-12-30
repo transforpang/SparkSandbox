@@ -17,9 +17,9 @@ export const PitfallPanel: React.FC<PitfallPanelProps> = ({
 }) => {
   const tagStyle = (tag: PitfallItem['tag']) => {
     switch (tag) {
-      case '高频陷阱':
+      case 'Tricky spot':
         return 'bg-rose-100 text-rose-800 border-rose-200';
-      case '易混淆':
+      case 'Easy to mix up':
         return 'bg-amber-100 text-amber-800 border-amber-200';
       default:
         return 'bg-sky-100 text-sky-800 border-sky-200';
@@ -32,14 +32,14 @@ export const PitfallPanel: React.FC<PitfallPanelProps> = ({
         <div>
           <h3 className="font-extrabold text-base text-slate-900 flex items-center gap-2">
             <AlertTriangle className="w-4 h-4 text-amber-500" />
-            易错难点与易混淆实例对比
+            Mistakes to watch for
           </h3>
           <p className="text-xs text-slate-500 mt-0.5">
-            把最容易记混的错例摆在明面上对比，点下方按钮还能投射到左侧画布眼见为实
+            Compare the mistake with the right way. Some have a button that shows it in the picture.
           </p>
         </div>
         <span className="text-xs font-bold text-slate-400 shrink-0">
-          已掌握 {readIds.length}/{pitfalls.length}
+          {readIds.length}/{pitfalls.length} read
         </span>
       </div>
 
@@ -70,11 +70,11 @@ export const PitfallPanel: React.FC<PitfallPanelProps> = ({
               {/* 正反对比框 */}
               <div className="grid grid-cols-1 gap-2 text-xs">
                 <div className="p-3 rounded-xl bg-rose-50/90 border border-rose-200/80 text-rose-950 leading-relaxed">
-                  <span className="font-extrabold text-rose-700">❌ 常见错觉 / 错法：</span>
+                  <span className="font-extrabold text-rose-700">❌ The mistake: </span>
                   {pf.wrongHabit}
                 </div>
                 <div className="p-3 rounded-xl bg-emerald-50/90 border border-emerald-200/80 text-emerald-950 leading-relaxed">
-                  <span className="font-extrabold text-emerald-700">✅ 正确本质理解：</span>
+                  <span className="font-extrabold text-emerald-700">✅ The right way: </span>
                   {pf.rightUnderstanding}
                 </div>
               </div>
@@ -83,7 +83,7 @@ export const PitfallPanel: React.FC<PitfallPanelProps> = ({
               <div className="p-3 rounded-xl bg-white border border-slate-200/70 text-xs text-slate-700 leading-relaxed flex items-start gap-2">
                 <BookMarked className="w-4 h-4 text-sky-600 shrink-0 mt-0.5" />
                 <div>
-                  <span className="font-bold text-slate-900">典型对比实例：</span>
+                  <span className="font-bold text-slate-900">Example: </span>
                   {pf.exampleCase}
                 </div>
               </div>
@@ -99,7 +99,7 @@ export const PitfallPanel: React.FC<PitfallPanelProps> = ({
                     className="min-h-[40px] px-3.5 rounded-xl bg-sky-600 hover:bg-sky-700 active:scale-98 text-white text-xs font-bold flex items-center gap-1.5 transition cursor-pointer shadow-2xs"
                   >
                     <Eye className="w-3.5 h-3.5" />
-                    投射到左侧画布看此例
+                    Show me in the picture
                   </button>
                 )}
                 {!isRead && (
@@ -108,7 +108,7 @@ export const PitfallPanel: React.FC<PitfallPanelProps> = ({
                     onClick={() => onMarkRead(pf.id)}
                     className="min-h-[40px] px-3.5 rounded-xl bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold transition cursor-pointer"
                   >
-                    ✅ 我看懂记住啦
+                    ✅ I get it
                   </button>
                 )}
               </div>

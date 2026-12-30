@@ -34,7 +34,7 @@ export const MeasureSimCanvas: React.FC<MeasureSimCanvasProps> = ({
         const mins = Math.round(params.minutes ?? 55);
         const displayH = mins === 60 ? (hBase % 12) + 1 : hBase;
         const displayM = mins === 60 ? 0 : mins;
-        return `当前时刻：${displayH}:${String(displayM).padStart(2, '0')} （分针走了 ${mins} 小格，时针同步走了 ${(mins / 12).toFixed(1)} 小格）`;
+        return `The time is ${displayH}:${String(displayM).padStart(2, '0')}`;
       }
       case 'broken-ruler': {
         const s = Math.round(params.startMark ?? 2);
@@ -60,7 +60,7 @@ export const MeasureSimCanvas: React.FC<MeasureSimCanvasProps> = ({
         const lift = Math.round(params.liftLegs ?? 0);
         const totalLegs = chickens * 2 + rabbits * 4;
         const remainLegs = chickens * Math.max(0, 2 - lift) + rabbits * Math.max(0, 4 - lift);
-        return `共 ${heads} 个头（鸡${chickens} 兔${rabbits}），原本 ${totalLegs} 条腿 ｜ 每只抬起 ${lift} 条腿后，地上还剩 ${remainLegs} 条腿`;
+        return `${heads} heads (${chickens} ${chickens === 1 ? 'chicken' : 'chickens'}, ${rabbits} ${rabbits === 1 ? 'rabbit' : 'rabbits'}) and ${totalLegs} legs.${lift > 0 ? ` Legs still down: ${remainLegs}` : ''}`;
       }
     }
   };
@@ -69,7 +69,7 @@ export const MeasureSimCanvas: React.FC<MeasureSimCanvasProps> = ({
     if (presetNote) return presetNote;
     switch (variant) {
       case 'clock-gear':
-        return '💡 拨动分钟滑块到 55 分仔细看时针：它快要走到下一个数字了，但还没到！读几点要看它“刚走过谁”！';
+        return '💡 The short red hand shows the hour. The long blue hand shows the minutes. Read the hour that the red hand just passed.';
       case 'broken-ruler':
         return '💡 量长度不是只看尾巴指着几，而是数“中间跨过了几个 1 厘米的大格”（终点刻度 - 起点刻度）！';
       case 'angle-magnifier':
@@ -77,7 +77,7 @@ export const MeasureSimCanvas: React.FC<MeasureSimCanvasProps> = ({
       case 'venn-circles':
         return '💡 中间绿色重叠区的小朋友被左圈数了一次、右圈又数了一次，所以算总人数一定要减掉 1 次重叠人数！';
       case 'chicken-rabbit':
-        return '💡 把「吹哨抬腿」滑块拉到 2：每只动物抬起 2 条腿，小鸡全一屁股坐地上，地上剩下的每双红腿就是 1 只兔子！';
+        return '💡 Set Legs lifted to 2. The chickens sit down! Every 2 legs still down belong to 1 rabbit.';
     }
   };
 
@@ -399,7 +399,7 @@ export const MeasureSimCanvas: React.FC<MeasureSimCanvasProps> = ({
                     {isRabbit ? '🐰' : '🐥'}
                   </text>
                   <text x={42} y={64} textAnchor="middle" fill="#475569" fontSize={11} fontWeight="bold">
-                    {groundLegs === 0 ? '坐下啦!' : `接地 ${groundLegs} 腿`}
+                    {groundLegs === 0 ? 'sitting' : groundLegs === 1 ? '1 leg' : `${groundLegs} legs`}
                   </text>
                   {/* 接地腿竖棍可视化 */}
                   {Array.from({ length: groundLegs }, (__, lIdx) => (
@@ -419,8 +419,8 @@ export const MeasureSimCanvas: React.FC<MeasureSimCanvasProps> = ({
             })}
             <text x={360} y={415} textAnchor="middle" fill="#0F172A" fontSize={16.5} fontWeight="bold">
               {lift === 2
-                ? `✨ 吹哨抬起 2 条腿：所有小鸡全坐下了，地上剩 ${rabbits * 2} 条腿 ÷ 2 = 一眼看出 ${rabbits} 只兔子！`
-                : '👉 试试把「吹哨抬腿」滑块拉到 2，见证不用列方程秒算兔子的神奇瞬间！'}
+                ? `The chickens are sitting. ${rabbits * 2} legs down ÷ 2 = ${rabbits} ${rabbits === 1 ? 'rabbit' : 'rabbits'}`
+                : '👉 Now set Legs lifted to 2 and see who is still standing.'}
             </text>
           </g>
         );
@@ -434,7 +434,7 @@ export const MeasureSimCanvas: React.FC<MeasureSimCanvasProps> = ({
         <span>{renderHeader()}</span>
         {isQuestSolved && (
           <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-sans">
-            ✨ 已达成目标
+            ✨ Goal met
           </span>
         )}
       </div>
